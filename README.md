@@ -42,10 +42,17 @@ Running the tests in a real org caught things I wouldn't have guessed:
 - The Discount field is hidden by default in a new org. In user mode that shows up as a confusing "No such column" error, so the permission set grants it.
 - The retired GPT-3.5 model in the sample templates can't be activated anymore, so the template uses GPT-4.1 mini.
 
-## What's in the repo
+## Try it
 
-- `classes/`: the correction logic, the AI pricing rules, the AI controller, and their tests
-- `lwc/opportunityProductCorrector/`: the component and its Jest tests
-- `objects/`: the correction log object and the validation rules
-- `genAiPromptTemplates/`: the AI review prompt
-- `scripts/apex/seed.apex`: demo data (an IoT/eSIM opportunity)
+You need a Salesforce org (a Developer Edition is free) and the `sf` CLI. The AI Review also needs Einstein generative AI and Prompt Builder switched on in that org.
+
+```bash
+sf org login web --alias demo
+sf project deploy start --source-dir force-app --target-org demo
+sf org assign permset --name Product_Correction_Access --target-org demo
+sf apex run --file scripts/apex/seed.apex --target-org demo    # demo opportunity with 3 products
+```
+
+Then add **opportunityProductCorrector** to the Opportunity record page in Lightning App Builder.
+
+Code: Apex in `force-app/main/default/classes/`, the component in `force-app/main/default/lwc/opportunityProductCorrector/`.
